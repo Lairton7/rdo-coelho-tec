@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COELHO TECNOLOGIA - RDO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --coelho-red: #e11d48; }
+        .bg-brand { background-color: #0f172a; }
+        .text-brand { color: var(--coelho-red); }
+        .border-brand { border-color: var(--coelho-red); }
+        .btn-brand { background-color: var(--coelho-red); transition: 0.3s; }
+        .btn-brand:hover { background-color: #be123c; }
+    </style>
+</head>
+<body class="bg-slate-950 min-h-screen flex flex-col text-slate-100">
+
+    <header class="bg-black/40 backdrop-blur-md border-b border-slate-800 z-20 flex justify-between items-center px-6 py-4">
+        <div class="flex items-center gap-2 text-xl font-black tracking-tighter">
+            <span class="text-white">COELHO</span>
+            <span class="text-brand">TECNOLOGIA</span>
+        </div>
+        <nav class="flex gap-6">
+            <button onclick="rdoApp.newDocument()" class="hover:text-brand transition-colors text-sm uppercase font-bold">Novo RDO</button>
+            <button onclick="document.getElementById('file-input').click()" class="hover:text-brand transition-colors text-sm uppercase font-bold">Abrir</button>
+        </nav>
+    </header>
+
+    <div id="app-container" class="flex-1 relative">
+        <div id="start-screen" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950 p-6">
+            <div class="w-24 h-24 bg-brand rounded-full mb-6 flex items-center justify-center">
+                <i class="fas fa-file-contract text-white text-4xl"></i>
+            </div>
+            <h1 class="text-4xl font-black mb-2 text-white">R.D.O OPERATOR</h1>
+            <p class="text-slate-500 mb-10">Gestão de relatórios técnicos</p>
+            <button onclick="rdoApp.newDocument()" class="btn-brand text-white py-4 px-10 rounded-full font-bold shadow-xl hover:scale-105 transition-transform">
+                INICIAR NOVO RELATÓRIO
+            </button>
+        </div>
+
+        <div id="workspace" class="hidden w-full h-full p-6 overflow-y-auto">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                    <h2 class="text-2xl font-black mb-8 text-white uppercase tracking-tight">Dados Técnicos</h2>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">DATA</label>
+                            <input type="date" id="field-date" class="w-full bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">LOCAL</label>
+                            <input type="text" id="field-location" class="w-full bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">ATIVIDADE</label>
+                        <input type="text" id="field-project" class="w-full bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-3">TÉCNICOS</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex gap-2"><input type="text" id="field-tech-1" placeholder="Nome" class="flex-1 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"><input type="text" id="field-mat-1" placeholder="Matrícula" class="w-24 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"></div>
+                            <div class="flex gap-2"><input type="text" id="field-tech-2" placeholder="Nome" class="flex-1 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"><input type="text" id="field-mat-2" placeholder="Matrícula" class="w-24 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"></div>
+                            <div class="flex gap-2"><input type="text" id="field-tech-3" placeholder="Nome" class="flex-1 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"><input type="text" id="field-mat-3" placeholder="Matrícula" class="w-24 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"></div>
+                            <div class="flex gap-2"><input type="text" id="field-tech-4" placeholder="Nome" class="flex-1 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"><input type="text" id="field-mat-4" placeholder="Matrícula" class="w-24 bg-slate-950 border border-slate-700 p-3 rounded-xl focus:border-brand outline-none transition-all text-sm"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-2">DESCRIÇÃO</label>
+                        <textarea id="field-description" class="w-full bg-slate-950 border border-slate-700 p-4 rounded-xl h-32 focus:border-brand outline-none transition-all"></textarea>
+                    </div>
+                    
+                    <div class="flex gap-4 mt-8">
+                        <button onclick="document.getElementById('photo-upload').click()" class="bg-slate-800 hover:bg-slate-700 text-white px-6 py-4 rounded-xl flex-1 font-bold">
+                            <i class="fas fa-camera mr-2"></i> Adicionar Fotos
+                        </button>
+                        <button onclick="rdoApp.exportJSON()" class="bg-slate-800 hover:bg-slate-700 text-white px-6 py-4 rounded-xl flex-1 font-bold">
+                            <i class="fas fa-code mr-2"></i> Exportar JSON
+                        </button>
+                        <button onclick="rdoApp.exportPDF()" class="btn-brand text-white px-6 py-4 rounded-xl flex-1 font-bold">
+                            <i class="fas fa-file-pdf mr-2"></i> Exportar PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div id="photo-grid" class="grid grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="photo-upload" class="hidden" accept="image/*" multiple onchange="rdoApp.addPhotos(event)">
+    <input type="file" id="file-input" class="hidden" accept=".json" onchange="rdoApp.loadFromFile(event)">
+
+    <script>
+        const rdoApp = {
+            photos: [],
+            showWorkspace() { document.getElementById('start-screen').classList.add('hidden'); document.getElementById('workspace').classList.remove('hidden'); },
+            newDocument() {
+                ['field-date', 'field-location', 'field-project', 'field-tech-1', 'field-tech-2', 'field-tech-3', 'field-tech-4', 'field-mat-1', 'field-mat-2', 'field-mat-3', 'field-mat-4', 'field-description'].forEach(id => document.getElementById(id).value = '');
+                document.getElementById('field-date').valueAsDate = new Date();
+                this.photos = []; this.renderPhotos(); this.showWorkspace();
+            },
+            addPhotos(event) {
+                Array.from(event.target.files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { 
+                        this.photos.push({id: Date.now() + Math.random(), name: "Legenda: " + file.name, dataUrl: e.target.result}); 
+                        this.renderPhotos(); 
+                    };
+                    reader.readAsDataURL(file);
+                });
+            },
+            updatePhotoName(id, val) { const p = this.photos.find(p => p.id === id); if(p) p.name = val; },
+            renderPhotos() {
+                const grid = document.getElementById('photo-grid');
+                grid.innerHTML = this.photos.map(p => `
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+                        <img src="${p.dataUrl}" class="w-full h-32 object-cover rounded-lg mb-2">
+                        <input type="text" value="${p.name}" onchange="rdoApp.updatePhotoName(${p.id}, this.value)" class="w-full bg-slate-950 border border-slate-700 p-2 rounded-lg text-xs mb-2 outline-none focus:border-brand">
+                        <button onclick="rdoApp.removePhoto(${p.id})" class="text-xs text-red-500 w-full hover:underline">Eliminar</button>
+                    </div>
+                `).join('');
+            },
+            removePhoto(id) { this.photos = this.photos.filter(p => p.id !== id); this.renderPhotos(); },
+            getFormData() {
+                return {
+                    data: document.getElementById('field-date').value,
+                    local: document.getElementById('field-location').value,
+                    projeto: document.getElementById('field-project').value,
+                    tecnicos: [1,2,3,4].map(i => ({ nome: document.getElementById('field-tech-'+i).value, matricula: document.getElementById('field-mat-'+i).value })),
+                    descricao: document.getElementById('field-description').value,
+                    fotos: this.photos
+                };
+            },
+            loadFromFile(event) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const data = JSON.parse(e.target.result);
+                    document.getElementById('field-date').value = data.data;
+                    document.getElementById('field-location').value = data.local;
+                    document.getElementById('field-project').value = data.projeto;
+                    data.tecnicos.forEach((t, i) => { document.getElementById('field-tech-'+(i+1)).value = t.nome || ''; document.getElementById('field-mat-'+(i+1)).value = t.matricula || ''; });
+                    document.getElementById('field-description').value = data.descricao;
+                    this.photos = data.fotos || [];
+                    this.renderPhotos();
+                    this.showWorkspace();
+                };
+                reader.readAsText(event.target.files[0]);
+            },
+            exportJSON() {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(new Blob([JSON.stringify(this.getFormData())], {type: 'application/json'}));
+                a.download = 'RDO_Coelho.json'; a.click();
+            },
+            exportPDF() {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                const data = this.getFormData();
+                doc.setFontSize(20); doc.text("Relatório Diário de Obra", 20, 20);
+                doc.setFontSize(12); doc.text(`Data: ${data.data} | Local: ${data.local}`, 20, 30);
+                doc.text(`Atividade: ${data.projeto}`, 20, 37);
+                doc.text("Técnicos Presentes:", 20, 47);
+                data.tecnicos.forEach((t, i) => { if(t.nome) doc.text(`- ${t.nome} (Mat: ${t.matricula})`, 25, 54 + (i * 6)); });
+                doc.text("Descrição: " + data.descricao, 20, 80);
+                let yPos = 100;
+                data.fotos.forEach((foto, index) => {
+                    let col = index % 3; let row = Math.floor(index / 3);
+                    let x = 20 + (col * 60); let y = yPos + (row * 60);
+                    if (y + 50 > 280) { doc.addPage(); yPos = 20; y = yPos; }
+                    doc.addImage(foto.dataUrl, 'JPEG', x, y, 50, 40);
+                    doc.setFontSize(8); doc.text(foto.name, x, y + 45);
+                });
+                doc.save("RDO_Coelho.pdf");
+            }
+        };
+    </script>
+</body>
+</html>
